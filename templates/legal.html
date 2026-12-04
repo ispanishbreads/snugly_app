@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | Legal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/header.js') }}"></script>
+
+  <!-- legal.js builds the page inside here -->
+  <main id="legal"></main>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/shared.js') }}"></script>
+
+  <!-- reads ?c= from the URL and tells legal.js which page to build -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      document.getElementById("legal").dataset.page = params.get("c") || "privacy";
+    })();
+  </script>
+
+  <script src="{{ url_for('static', filename='js/legal.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/footer.js') }}"></script>
+</body>
+</html>
