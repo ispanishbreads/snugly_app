@@ -56,4 +56,18 @@
 
   // drops the header exactly where this <script> tag sits, right away (before shared.js runs)
   document.currentScript.insertAdjacentHTML("beforebegin", html);
+
+    // --- SEARCH FUNCTIONALITY ---
+  const searchInput = document.getElementById("siteSearch");
+  if (searchInput) {
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query) {
+          window.location.href = `/shopall?search=${encodeURIComponent(query)}`;
+        }
+      }
+    });
+  }
 })();
