@@ -443,9 +443,11 @@ button { cursor: pointer; border: 0; background: none; }
 
 /* ---------- 9. RESPONSIVE ---------- */
 @media (max-width: 720px) {
-  .header { padding: 0 10px 0 14px; height: 54px; }
-    .link-about { display: none; }
-  .search { width: 36px; height: 36px; padding: 0; justify-content: center; background: rgba(255,255,255,.4); }
+  .header { padding: 0 8px 0 12px; height: 54px; gap: 2px; }
+  .link-about { display: none; }
+  
+  /* Shrink the search icon button */
+  .search { width: 32px; height: 32px; padding: 0; justify-content: center; background: rgba(255,255,255,.4); }
   .search input { width: 0; padding: 0; opacity: 0; }
   .search:focus-within {
     position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%);
@@ -453,12 +455,22 @@ button { cursor: pointer; border: 0; background: none; }
     background: rgba(255,255,255,.95); z-index: 3;
   }
   .search:focus-within input { width: 100%; opacity: 1; }
-  .logo { height: 26px; }
-  .icon { width: 34px; height: 34px; }
-  .icon svg { width: 18px; height: 18px; }
-  .link { font-size: 11px; padding: 6px 10px; }
-  .link svg { width: 7px; margin-left: 4px; }
-  .badge { top: 0px; right: -2px; }
+  
+  /* Center and size the logo */
+  .logo { height: 24px; }
+  
+  /* Shrink the right-side icons so they fit */
+  .header-right { gap: 1px; }
+  .icon { width: 30px; height: 30px; }
+  .icon svg { width: 16px; height: 16px; }
+  
+  /* Shrink the SHOP button */
+  .link { font-size: 11px; padding: 6px 8px; }
+  .link svg { width: 7px; margin-left: 3px; }
+  
+  /* Adjust the badges (the red numbers) so they don't overflow */
+  .badge { top: -2px; right: -2px; min-width: 15px; height: 15px; font-size: 9px; }
+  
   .panel-shop { left: 14px; }
   .panel-menu { right: 10px; }
   .panel { min-width: 180px; }
