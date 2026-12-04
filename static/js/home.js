@@ -10,14 +10,14 @@
     const next = $("next");
 
     const products = [
-      { name: "BASHFUL BUNNY", tag: "Floppy ears, extra soft", price: "₱1,200", img: "/static/animals/bunny.png", href: "/product?id=bunny" },
+      { name: "BASHFUL BUNNY", tag: "Floppy ears, extra soft", price: "₱1,200", img: "/static/animals/bunny.png", href: "/animalproduct?id=bunny" },
       { name: "PERTA SNOWBOOT", tag: "Cozy winter footwear style", price: "₱1,100", img: "/static/littlecharacters/pertasnowboot.png", href: "/lcproduct?c=pertasnowboot" },
       { name: "CAKE", tag: "Sweet celebration companion", price: "₱1,350", img: "/static/littlecharacters/cake.png", href: "/lcproduct?c=cake" },
       { name: "ROCKLETON", tag: "Sturdy and steadfast friend", price: "₱1,250", img: "/static/littlecharacters/rockleton.png", href: "/lcproduct?c=rockleton" },
       { name: "CARROT PAL", tag: "Fresh, crunchy, and bright", price: "₱950", img: "/static/littlecharacters/carrot.png", href: "/lcproduct?c=carrot" },
       { name: "CINNAMON BUN", tag: "Warm, swirly and sweet", price: "₱1,150", img: "/static/littlecharacters/cinnamonbun.png", href: "/lcproduct?c=cinnamonbun" },
       { name: "AMUSEABLE COFFEE", tag: "Warm, rich, and energizing", price: "₱1,150", img: "/static/littlecharacters/coffee.png", href: "/lcproduct?c=coffee" },
-      { name: "KELI PELICAN", tag: "Big-beaked coastal buddy", price: "₱1,000", img: "/static/animals/kelipelican.png", href: "/product?id=kelipelican" },
+      { name: "KELI PELICAN", tag: "Big-beaked coastal buddy", price: "₱1,000", img: "/static/animals/kelipelican.png", href: "/animalproduct?id=kelipelican" },
       { name: "GARLIC", tag: "Pungent, quirky, and cute", price: "₱950", img: "/static/littlecharacters/garlic.png", href: "/lcproduct?c=garlic" },
       { name: "BASKETBALL", tag: "Ready for game day", price: "₱1,250", img: "/static/littlecharacters/basketball.png", href: "/lcproduct?c=basketball" },
     ];
@@ -84,14 +84,14 @@
       { name: "Asparagus",                 href: "/lcproduct?c=asparagus",    x:  92, y: 180, w:  60, h: 185 },
       { name: "Broccoli",                  href: "/lcproduct?c=broccoli",     x: 150, y: 175, w: 160, h: 235 },
       { name: "Carrot",                    href: "/lcproduct?c=carrot",       x: 295, y: 190, w:  95, h: 210 },
-      { name: "Bartholomew Bear Daffodil", href: "/product?id=daffodilbear",  x: 362, y:  40, w: 190, h: 350 },
-      { name: "Woolly Lamb",               href: "/product?id=woollylamb",    x: 568, y: 160, w: 135, h: 230 },
-      { name: "Leola Bear",                href: "/product?id=leolabear",     x: 702, y: 115, w: 153, h: 245 },
+      { name: "Bartholomew Bear Daffodil", href: "/animalproduct?id=daffodilbear",  x: 362, y:  40, w: 190, h: 350 },
+      { name: "Woolly Lamb",               href: "/animalproduct?id=woollylamb",    x: 568, y: 160, w: 135, h: 230 },
+      { name: "Leola Bear",                href: "/animalproduct?id=leolabear",     x: 702, y: 115, w: 153, h: 245 },
       { name: "Watering Can",              href: "/lcproduct?c=wateringcan",  x: 765, y: 255, w: 135, h: 120 },
-      { name: "Ricky Rain Frog",           href: "/product?id=frog",          x:   5, y: 375, w: 215, h: 135 },
+      { name: "Ricky Rain Frog",           href: "/animalproduct?id=frog",          x:   5, y: 375, w: 215, h: 135 },
       { name: "Peanut",                    href: "/lcproduct?c=peanut",       x: 228, y: 375, w:  87, h: 135 },
       { name: "Eggplant",                  href: "/lcproduct?c=eggplant",     x: 685, y: 410, w:  85, h: 100 },
-      { name: "Chip Seagull",              href: "/product?id=seagull",       x: 780, y: 365, w: 171, h: 145 },
+      { name: "Chip Seagull",              href: "/animalproduct?id=seagull",       x: 780, y: 365, w: 171, h: 145 },
     ];
 
     map.insertAdjacentHTML("beforeend", spots.map(s => `
@@ -185,15 +185,15 @@
 
     const shelf = {
       trending: [
-        { name: "BASHFUL BUNNY",     price: "₱1,200", img: "/static/animals/bunny.png",           tag: "Personalize Me", stars: 5, href: "/product?id=bunny" },
-        { name: "MUNRO SCOTTIE DOG", price: "₱950",   img: "/static/animals/munroscottiedog.png", tag: "Best Seller",    stars: 5, href: "/product?id=scottiedog" },
-        { name: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",     tag: "Best Seller",    stars: 5, href: "/product?id=smudgepuppy" },
-        { name: "KELI PELICAN",      price: "₱1,000", img: "/static/animals/kelipelican.png",     tag: "Best Seller",    stars: 5, href: "/product?id=kelipelican" },
+        { name: "BASHFUL BUNNY",     price: "₱1,200", img: "/static/animals/bunny.png",           tag: "Personalize Me", stars: 5, href: "/animalproduct?id=bunny" },
+        { name: "MUNRO SCOTTIE DOG", price: "₱950",   img: "/static/animals/munroscottiedog.png", tag: "Best Seller",    stars: 5, href: "/animalproduct?id=scottiedog" },
+        { name: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",     tag: "Best Seller",    stars: 5, href: "/animalproduct?id=smudgepuppy" },
+        { name: "KELI PELICAN",      price: "₱1,000", img: "/static/animals/kelipelican.png",     tag: "Best Seller",    stars: 5, href: "/animalproduct?id=kelipelican" },
       ],
       chosen: [
         { name: "CAKE",              price: "₱1,350", img: "/static/littlecharacters/cake.png",          tag: "Just for you", stars: 5, href: "/lcproduct?c=cake" },
         { name: "CARROT PAL",        price: "₱950",   img: "/static/littlecharacters/carrot.png",        tag: "Best Seller",  stars: 4, href: "/lcproduct?c=carrot" },
-        { name: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",            tag: "Just for you", stars: 5, href: "/product?id=smudgepuppy" },
+        { name: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",            tag: "Just for you", stars: 5, href: "/animalproduct?id=smudgepuppy" },
         { name: "PERTA SNOWBOOT",   price: "₱1,100", img: "/static/littlecharacters/pertasnowboot.png", tag: "Just for you", stars: 4, href: "/lcproduct?c=pertasnowboot" },
       ],
     };
@@ -346,15 +346,15 @@
 /* ---------- 8. HAPPY REVIEWS MARQUEE ---------- */
 (() => {
   const reviews = [
-    { name: "Mia R.",   stars: 5, size: "tall", x:   2, y:  2, product: "BASHFUL BUNNY",     price: "₱1,500", img: "/static/animals/bunny.png",                  href: "/product?id=bunny",         tint: "#CFE0FF", quote: "The fur is so soft and the stitched name on the ear looks adorable. It came gift wrapped too!" },
+    { name: "Mia R.",   stars: 5, size: "tall", x:   2, y:  2, product: "BASHFUL BUNNY",     price: "₱1,500", img: "/static/animals/bunny.png",                  href: "/animalproduct?id=bunny",         tint: "#CFE0FF", quote: "The fur is so soft and the stitched name on the ear looks adorable. It came gift wrapped too!" },
     { name: "Paris H.", stars: 5, size: "wide", x:  26, y: 24, product: "AMUSEABLE COFFEE",  price: "₱1,150", img: "/static/littlecharacters/coffee.png",        href: "/lcproduct?c=coffee",       tint: "#E3D9FF", quote: "10/10. Arrived gift wrapped and right on time. The stitched name made my sister cry happy tears." },
-    { name: "Paolo S.", stars: 5, size: "mini", x:  27, y:  2, product: "MUNRO SCOTTIE DOG", price: "₱950",   img: "/static/animals/munroscottiedog.png",        href: "/product?id=scottiedog",    tint: "#CFE0FF", quote: "Birthday gift for my nephew. He carried it around all day." },
-    { name: "Anna L.",  stars: 5, size: "tall", x:  56, y:  8, product: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",            href: "/product?id=smudgepuppy",   tint: "#FFE9B8", quote: "Washed it twice and it still looks brand new. Worth every peso!" },
+    { name: "Paolo S.", stars: 5, size: "mini", x:  27, y:  2, product: "MUNRO SCOTTIE DOG", price: "₱950",   img: "/static/animals/munroscottiedog.png",        href: "/animalproduct?id=scottiedog",    tint: "#CFE0FF", quote: "Birthday gift for my nephew. He carried it around all day." },
+    { name: "Anna L.",  stars: 5, size: "tall", x:  56, y:  8, product: "ANDY SMUDGE PUPPY", price: "₱950",   img: "/static/animals/goldenpuppy.png",            href: "/animalproduct?id=smudgepuppy",   tint: "#FFE9B8", quote: "Washed it twice and it still looks brand new. Worth every peso!" },
     { name: "Jen T.",   stars: 4, size: "mini", x:  77, y:  2, product: "CAKE",              price: "₱1,350", img: "/static/littlecharacters/cake.png",          href: "/lcproduct?c=cake",         tint: "#FFD9E2", quote: "Super cute get well soon gift. Wish it came in more sizes." },
-    { name: "Carlo M.", stars: 5, size: "wide", x:  78, y: 24, product: "KELI PELICAN",      price: "₱1,000", img: "/static/animals/kelipelican.png",            href: "/product?id=kelipelican",   tint: "#CFE0FF", quote: "nice." },
+    { name: "Carlo M.", stars: 5, size: "wide", x:  78, y: 24, product: "KELI PELICAN",      price: "₱1,000", img: "/static/animals/kelipelican.png",            href: "/animalproduct?id=kelipelican",   tint: "#CFE0FF", quote: "nice." },
     { name: "Ken D.",   stars: 5, size: "mini", x:  96, y:  2, product: "PERTA SNOWBOOT",    price: "₱1,100", img: "/static/littlecharacters/pertasnowboot.png", href: "/lcproduct?c=pertasnowboot", tint: "#E3D9FF", quote: "Fast delivery and perfect packaging." },
     { name: "Bea G.",   stars: 5, size: "tall", x: 116, y:  6, product: "CARROT PAL",        price: "₱950",   img: "/static/littlecharacters/carrot.png",        href: "/lcproduct?c=carrot",       tint: "#FFE9B8", quote: "Mas malambot pa sa inaasahan ko. Pang-display lang sana, pero natutulog na kasama ng anak ko." },
-    { name: "Lia V.",   stars: 5, size: "wide", x: 136, y: 24, product: "BASHFUL BUNNY",     price: "₱1,500", img: "/static/animals/bunny.png",                  href: "/product?id=bunny",         tint: "#FFD9E2", quote: "Ordered the rose bunny for my best friend's baby shower. Everyone asked where I got it!" },
+    { name: "Lia V.",   stars: 5, size: "wide", x: 136, y: 24, product: "BASHFUL BUNNY",     price: "₱1,500", img: "/static/animals/bunny.png",                  href: "/animalproduct?id=bunny",         tint: "#FFD9E2", quote: "Ordered the rose bunny for my best friend's baby shower. Everyone asked where I got it!" },
     { name: "Marco P.", stars: 4, size: "tall", x: 168, y:  4, product: "ROCKLETON",         price: "₱1,250", img: "/static/littlecharacters/rockleton.png",     href: "/lcproduct?c=rockleton",    tint: "#CFE0FF", quote: "Quality is lovely and the box was so cute. Will order again for Christmas." },
   ];
 
