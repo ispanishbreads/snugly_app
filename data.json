@@ -1,5 +1,35 @@
 {
-  "users": [],
-  "orders": [],
-  "wishlists": {}
+    "users": [
+        {
+            "first": "emily",
+            "last": "blunt",
+            "email": "emilyunt@gmail.com",
+            "password": "annehathaway"
+        }
+    ],
+    "orders": [
+        {
+            "id": "SNG-DGXCEY",
+            "name": "emily blunt",
+            "email": "emilyunt@gmail.com",
+            "address": {
+                "name": "emily blunt",
+                "phone": "09948016793",
+                "street": "jsksksk",
+                "city": "ndnznxn",
+                "prov": "zndkjddn",
+                "zip": "6616"
+            },
+            "items": [
+                {
+                    "name": "PRETZEL",
+                    "price": 1100,
+                    "qty": 1,
+                    "img": "/static/littlecharacters/pretzel.png"
+                }
+            ],
+            "total": 1450
+        }
+    ],
+    "wishlists": {}
 }

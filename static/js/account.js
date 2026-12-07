@@ -139,7 +139,7 @@
     b.setAttribute("aria-label", show ? "Hide password" : "Show password");
   }));
 
-  /* ---------- REGISTER ---------- */
+    /* ---------- REGISTER ---------- */
   regForm.addEventListener("submit", async e => {
     e.preventDefault();
     const f = regForm.elements;
@@ -153,6 +153,23 @@
     ].every(Boolean);
     if (!ok) { regForm.querySelector("[aria-invalid]")?.focus(); return; }
 
+    // 1. Send data to Python/Flask (Saves to data.json)
+    try {
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(v)
+      });
+      const result = await response.json();
+      if (result.error) {
+        alert(result.error);
+        return;
+      }
+    } catch (err) {
+      console.error("Failed to save to database", err);
+    }
+
+    // 2. Save to local storage for the front-end logic
     store.set("account", { first: v.first, last: v.last, email: v.email.toLowerCase(), phone: "", pass: await hash(f.pass.value), since: Date.now() });
     store.set("session", true);
     regForm.reset();

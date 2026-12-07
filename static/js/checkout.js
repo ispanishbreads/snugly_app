@@ -1,18 +1,15 @@
 /* =========================================================
    checkout.js: ONLY for checkout.html
-   Needs shared.js loaded first (uses window.Snugly for the bag)
-   Steps:  1. Your Bag  ->  2. Checkout  ->  3. Done
    ========================================================= */
 (() => {
   const $ = id => document.getElementById(id);
   const S = window.Snugly;
 
-  /* ---------- SETTINGS: change the numbers here ---------- */
-  const FREE_AT  = 1500;     // free shipping from this much
-  const SHIP_FEE = 150;      // shipping when it is not free  (PLACEHOLDER: use your real rate)
-  const GIFT_BAG = 200;      // the gift bag add-on
-  const BULK_QTY = 3;        // buy this many items...
-  const BULK_OFF = 0.2;      // ...and save 20%
+  const FREE_AT  = 1500;     
+  const SHIP_FEE = 150;      
+  const GIFT_BAG = 200;      
+  const BULK_QTY = 3;        
+  const BULK_OFF = 0.2;      
 
   const store = {
     get(k, fb) { try { return JSON.parse(localStorage.getItem("snugly:" + k)) ?? fb; } catch { return fb; } },
@@ -20,7 +17,6 @@
     del(k)     { try { localStorage.removeItem("snugly:" + k); } catch {} },
   };
   
-  /* ---------- per-account data ---------- */
   const USER_KEYS = ["wished", "cart", "giftBag", "giftWrap", "orders", "address", "prefs"];
   const userKey = email => "user:" + String(email).toLowerCase();
 
@@ -60,7 +56,6 @@
   let step = "bag";
   let firstPaint = true;
 
-  /* ---------- the numbers ---------- */
   function totals() {
     const cart  = S.getCart();
     const qty   = cart.reduce((n, i) => n + i.qty, 0);
@@ -81,7 +76,6 @@
       row("Total", t.cart.length ? money(t.total) : "—", "tot");
   }
 
-  /* ---------- STEP 1: YOUR BAG ---------- */
   function itemHTML(it, i) {
     const meta = [it.variant, it.text ? `“${esc(it.text)}”` : "", it.text ? `incl. ${money(it.fee || S.PERSONALIZE_FEE)} personalizing` : ""].filter(Boolean);
     return `
@@ -103,13 +97,12 @@
     </li>`;
   }
 
-    function renderBag(t) {
+  function renderBag(t) {
     const empty = !t.cart.length;
     $("bagList").innerHTML = empty
       ? `<li class="co-card glass co-empty"><h3>Your bag is empty</h3><p>Pick a little friend and they will wait for you here.</p><a class="abtn abtn-sm" href="/shopall">Start shopping</a></li>`
       : t.cart.map(itemHTML).join("");
 
-    // free-shipping bar
     const x = clamp(t.items / FREE_AT);
     const p = 33 * x + (x >= 1 ? 33 * clamp((t.qty - 1) / (BULK_QTY - 1)) : 0);
     $("shipFill").style.setProperty("--p", p + "%");
@@ -119,7 +112,6 @@
       t.free ? (t.qty >= BULK_QTY ? "You got Free Shipping and 20% off!" : "You got Free Shipping!") :
       `Add ${money(FREE_AT - t.items)} more to get Free Shipping.`;
 
-    // gift bag add-on
     $("gb").hidden = empty;
     $("gb").classList.toggle("is-on", giftBag);
     $("gbBtn").textContent = giftBag ? "ADDED ✓" : "+ ADD";
@@ -141,7 +133,6 @@
 
   $("gbBtn").addEventListener("click", () => { giftBag = !giftBag; store.set("giftBag", giftBag); renderAll(); });
 
-  /* ---------- STEP 2: CHECKOUT ---------- */
   function renderPay(t) {
     $("sumItems").innerHTML = t.cart.map(it => `
       <li class="sum-it"><img src="${esc(it.img)}" alt="" onerror="this.style.visibility='hidden'">
@@ -161,7 +152,6 @@
   }
   addEventListener("snugly:cartchange", renderAll);
 
-  /* ---------- moving between the steps ---------- */
   function show(which) {
     step = which;
     $("stepBag").hidden  = which !== "bag";
@@ -178,10 +168,8 @@
   $("goCheckout").addEventListener("click", () => { if (S.getCart().length) location.hash = "checkout"; });
   $("backBag").addEventListener("click", e => { e.preventDefault(); location.hash = "bag"; });
 
-  /* ---------- the checkout form ---------- */
   const form = $("payForm");
 
-  // who is checking out
   function renderWho() {
     const a = store.get("account", null), signed = !!(a && store.get("session", false));
     $("whoSigned").hidden = !signed;
@@ -193,7 +181,6 @@
   }
   $("whoOut").addEventListener("click", () => { store.del("session"); saveAndClearUserData(); location.reload(); });
 
-  // fill what we already know
   (function prefill() {
     const ad = store.get("address", {}), a = store.get("account", {}) || {};
     $("cName").value   = ad.name   || [a.first, a.last].filter(Boolean).join(" ");
@@ -206,7 +193,6 @@
     renderWho();
   })();
 
-  // gift note
   const noteBox = $("giftNote"), noteReveal = $("noteReveal"), noteArea = $("noteText");
   noteBox.addEventListener("change", () => {
     noteReveal.classList.toggle("is-open", noteBox.checked);
@@ -217,7 +203,6 @@
   noteArea.disabled = true;
   noteArea.addEventListener("input", () => { $("noteCnt").textContent = noteArea.value.length + "/200"; clearErr(noteArea); });
 
-  // payment method
   const cardBox = $("cardFields"), pmNote = $("pmNote");
   const PM_NOTES = {
     gcash: "We will send a GCash payment request to the number you gave us. Approve it to confirm your order.",
@@ -233,7 +218,6 @@
     $("pmErr").textContent = "";
   });
 
-  // card number: groups of 4; expiry: MM/YY
   $("cardNo").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 19).replace(/(.{4})/g, "$1 ").trim(); });
   $("cardExp").addEventListener("input", e => {
     let v = e.target.value.replace(/\D/g, "").slice(0, 4);
@@ -241,7 +225,6 @@
   });
   $("cardCvc").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
 
-  /* ---------- checking the form ---------- */
   const luhn = n => { let s = 0, d = false; for (let i = n.length - 1; i >= 0; i--) { let x = +n[i]; if (d) { x *= 2; if (x > 9) x -= 9; } s += x; d = !d; } return s % 10 === 0; };
   function setErr(input, msg) {
     input.setAttribute("aria-invalid", "true");
@@ -283,7 +266,8 @@
     return bad;
   }
 
-  form.addEventListener("submit", e => {
+  // --- HERE IS THE FIXED SUBMIT BUTTON ---
+  form.addEventListener("submit", async e => {
     e.preventDefault();
     const t = totals();
     if (!t.cart.length) { show("bag"); return; }
@@ -313,6 +297,24 @@
     if ($("saveInfo").checked) store.set("address", address);
     if ($("optIn").checked)    store.set("prefs", { ...store.get("prefs", {}), news: true });
 
+    // --- SAVE TO DATABASE ---
+    try {
+      await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: order.id,
+          name: address.name,
+          email: email,
+          address: address,
+          items: order.items,
+          total: t.total
+        })
+      });
+    } catch (err) {
+      console.error("Failed to save order to database", err);
+    }
+
     // thank-you screen
     $("doneName").textContent = (address.name.split(" ")[0]) || "friend";
     $("doneNo").textContent = order.id;
@@ -326,32 +328,6 @@
     show("done");
   });
 
-  /* ---------- go ---------- */
   renderAll();
   route();
 })();
-
-
-/* =========================================================
-   PDF popup: opens a PDF in a dialog, with a Download button
-   ========================================================= */
-const dlg = document.getElementById("pdfDlg");
-const pdfObj = document.getElementById("pdfObj");
-const pdfDownload = document.getElementById("pdfDownload");
-
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[data-pdf]");
-  if (!a) return;
-  e.preventDefault();                                   
-  const file = a.dataset.pdf;
-  document.getElementById("pdfTitle").textContent = a.dataset.title || "Document";
-  document.getElementById("pdfFallback").href = file;
-  pdfDownload.href = file;
-  pdfDownload.setAttribute("download", file.split("/").pop());   
-  pdfObj.data = file;
-  dlg.showModal();
-});
-
-document.getElementById("pdfClose").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   
-dlg.addEventListener("close", () => pdfObj.removeAttribute("data"));          
